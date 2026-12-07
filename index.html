@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEPREKEUN!</title>
+  
+  <!-- tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="script.js"></script>
+
+  <!-- font -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream text-dark">
+
+  <!-- navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      
+      <!-- logo -->
+      <a href="#beranda" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12.5 2C12.5 2 18 6.5 18 12.5C18 16.5 15.2 20 11.8 20C8.2 20 6 17.1 6 13.5C6 10.6 7.8 8.3 8.5 7.5C8.5 9.2 9.5 10 9.5 10C9.5 6.8 12.5 2 12.5 2Z" fill="#FFB703"/>
+            <path d="M12 11.5C12 11.5 14.5 13.5 14.5 16C14.5 17.8 13.3 19 11.8 19C10.3 19 9.5 17.8 9.5 16.2C9.5 14.5 12 11.5 12 11.5Z" fill="#FFF8E7"/>
+          </svg>
+        </span>
+        <span class="font-heading font-extrabold text-lg text-primary tracking-tight">GEPREKEUN!</span>
+      </a>
+
+      <!-- menu navbar -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <a href="#beranda" class="hover:text-primary transition-colors">Beranda</a>
+        <a href="#promo" class="hover:text-primary transition-colors">Promo</a>
+        <a href="#menu" class="hover:text-primary transition-colors">Katalog Menu</a>
+        <a href="#lokasi" class="hover:text-primary transition-colors">Lokasi</a>
+        <a href="#testimoni" class="hover:text-primary transition-colors">Ulasan</a>
+      </nav>
+
+      <!-- navigasi interaktif -->
+      <div class="flex items-center gap-3">
+        <a href="#keranjang" class="relative p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors text-dark" title="Keranjang">
+          <i class="fa-solid fa-basket-shopping text-base"></i>
+          <span id="nav-cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </a>
+        <a href="#menu" class="btn-primary text-xs hidden sm:inline-flex">
+          <i class="fa-brands fa-whatsapp"></i> Pesan Sekarang
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- hero section -->
+  <section id="beranda" class="py-12 md:py-16 bg-gradient-to-b from-white to-cream">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      
+      <div class="space-y-4 text-center md:text-left">
+        <span class="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full">
+          <i class="fa-solid fa-fire text-secondary-dark"></i> 100% Sambal Ulek Dadakan
+        </span>
+        <h1 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-dark leading-tight">
+          Sensasi Pedas <span class="text-primary">Menggelegar</span>, Gurih Renyah Bikin Nagih!
+        </h1>
+        <p class="text-sm sm:text-base text-dark-muted">
+          Ayam krispi gurih berpadu sambal rawit segar ulek dadakan. Bebas pilih <strong class="text-dark">level pedas 1–5</strong> dengan aneka topping lezat favoritmu.
+        </p>
+
+        <!-- button menu n promo -->
+        <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
+          <a href="#menu" class="btn-primary text-sm">
+            <i class="fa-solid fa-utensils"></i> Lihat Katalog Menu
+          </a>
+          <a href="#promo" class="btn-secondary text-sm">
+            <i class="fa-solid fa-tags text-secondary-dark"></i> Promo Hari Ini
+          </a>
+        </div>
+      </div>
+
+      <!-- foto ayam paha/drumstik + aksen grafis 2d -->
+      <div class="relative p-3">
+        <!-- aksen pola titik 2d -->
+        <div class="hero-dots w-24 h-24 absolute -top-2 -left-2 rounded-xl opacity-60 pointer-events-none"></div>
+        <!-- aksen blok miring 2d kuning -->
+        <div class="absolute inset-3 bg-secondary rounded-2xl -rotate-3 border-2 border-dark pointer-events-none"></div>
+
+        <!-- frame foto utama -->
+        <div class="relative rounded-2xl overflow-hidden bg-white hero-frame-2d">
+          <img 
+            src="https://images.pexels.com/photos/37484986/pexels-photo-37484986/free-photo-of-delicious-crispy-fried-chicken-drumsticks.jpeg?auto=compress&cs=tinysrgb&w=800" 
+            alt="Ayam Geprek Potongan Paha Drumstik Krispi" 
+            class="w-full h-72 sm:h-80 object-cover"
+          >
+        </div>
+
+        <!-- aksen percikan grafis 2d (kiri atas) -->
+        <svg class="w-10 h-10 absolute -top-3 left-2 text-primary pointer-events-none" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 24L4 12M18 16L16 4M26 20L34 10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+
+        <!-- rating -->
+        <div class="absolute -top-1 -right-1 bg-white px-3 py-2 rounded-xl border-2 border-dark shadow-md flex items-center gap-2">
+          <i class="fa-solid fa-star text-secondary text-lg"></i>
+          <span class="text-xs font-extrabold text-dark">5.0</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- promo -->
+  <section id="promo" class="py-12 section-red">
+    <div class="max-w-6xl mx-auto px-4">
+      
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="badge-promo">Hemat Spesial</span>
+        <h2 class="font-heading font-extrabold text-2xl text-white mt-2">Highlight Promo Bulan Ini</h2>
+        <p class="text-xs text-white/90 mt-1">Pilihan hemat ramah dompet mahasiswa dan pekerja</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- promo 1 -->
+        <div class="card-box p-5 border-l-4 border-l-secondary flex flex-col justify-between shadow-lg">
+          <div>
+            <span class="text-xs font-bold text-primary uppercase">Diskon 20%</span>
+            <h3 class="font-heading font-bold text-base text-dark mt-1">Paket Kenyang Mahasiswa</h3>
+            <p class="text-xs text-dark-muted mt-1">Nasi Pulen + Geprek Original + Es Teh Manis Jumbo.</p>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="font-heading font-extrabold text-base text-primary">Rp 16.000</span>
+              <span class="text-[11px] text-gray-400 line-through ml-1">Rp 20.000</span>
+            </div>
+            <a href="#menu-paket" data-promo="promo-paket" class="btn-primary text-xs px-3 py-1.5 promo-link">Pesan</a>
+          </div>
+        </div>
+
+        <!-- promo 2 -->
+        <div class="card-box p-5 border-l-4 border-l-secondary flex flex-col justify-between shadow-lg">
+          <div>
+            <span class="text-xs font-bold text-secondary-dark uppercase">Best Seller</span>
+            <h3 class="font-heading font-bold text-base text-dark mt-1">Paket Kenyang Mozza</h3>
+            <p class="text-xs text-dark-muted mt-1">Geprek lelehan keju mozzarella premium pedas gurih.</p>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="font-heading font-extrabold text-base text-primary">Rp 22.000</span>
+              <span class="text-[11px] text-gray-400 line-through ml-1">Rp 26.000</span>
+            </div>
+            <a href="#menu-mozza" data-promo="promo-mozza" class="btn-primary text-xs px-3 py-1.5 promo-link">Pesan</a>
+          </div>
+        </div>
+
+        <!-- promo 3 -->
+        <div class="card-box p-5 border-l-4 border-l-secondary flex flex-col justify-between shadow-lg">
+          <div>
+            <span class="text-xs font-bold text-primary uppercase">Promo Hemat</span>
+            <h3 class="font-heading font-bold text-base text-dark mt-1">Geprek Sambal Matah</h3>
+            <p class="text-xs text-dark-muted mt-1">Ayam renyah dengan sambal matah khas Bali, serai wangi, dan daun jeruk segar.</p>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="font-heading font-extrabold text-base text-primary">Rp 17.000</span>
+              <span class="text-[11px] text-gray-400 line-through ml-1">Rp 19.000</span>
+            </div>
+            <a href="#menu-matah" data-promo="promo-matah" class="btn-primary text-xs px-3 py-1.5 promo-link">Pesan</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section> 
+
+  <!-- katalog menu -->
+  <section id="menu" class="py-14 bg-cream">
+    <div class="max-w-6xl mx-auto px-4">
+      
+      <!-- header -->
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="badge-promo">Pilihan Menu</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-dark mt-2">Katalog Menu Kedai</h2>
+        <p class="text-xs sm:text-sm text-dark-muted mt-1">Pilih menu favoritmu dan sesuaikan tingkat kepedasan</p>
+      </div>
+
+      <!-- kategori -->
+      <div id="menu-filters" class="flex flex-wrap justify-center gap-2 mb-8">
+        <button type="button" data-filter="all" class="px-4 py-1.5 rounded-full text-xs font-bold bg-primary text-white shadow">Semua Menu</button>
+        <button type="button" data-filter="promo" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-dark hover:bg-gray-100 border border-gray-200">Promo</button>
+        <button type="button" data-filter="paket" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-dark hover:bg-gray-100 border border-gray-200">Paket Nasi</button>
+        <button type="button" data-filter="alacarte" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-dark hover:bg-gray-100 border border-gray-200">Ala Carte</button>
+      </div>
+
+      <!-- grid menu -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- menu 1: Geprek Original -->
+        <article id="menu-original" data-category="promo alacarte" data-price="15000" class="card-menu-red flex flex-col justify-between scroll-mt-24">
+          <div>
+            <div class="relative h-44 overflow-hidden bg-red-50">
+              <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=500&q=80" alt="Geprek Original" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4">
+              <div class="flex justify-between items-start gap-2 mb-1.5">
+                <h3 class="font-heading font-bold text-base text-dark">Geprek Original</h3>
+                <span class="font-heading font-extrabold text-xs bg-primary/10 text-primary px-2.5 py-0.5 rounded-full whitespace-nowrap">Rp 15.000</span>
+              </div>
+              <p class="text-xs text-dark-muted mb-3">Ayam krispi sambal bawang segar ulek dadakan + lalapan segar.</p>
+              
+              <!-- kustomisasi level pedas -->
+              <div class="bg-white p-2.5 rounded-xl border border-red-100">
+                <span class="block text-[11px] font-bold text-dark mb-1.5"><i class="fa-solid fa-pepper-hot text-primary"></i> Level Pedas:</span>
+                <div class="grid grid-cols-5 gap-1 spicy-selector">
+                  <input type="radio" name="lvl_1" id="l1_1" value="1"><label for="l1_1">1</label>
+                  <input type="radio" name="lvl_1" id="l1_2" value="2"><label for="l1_2">2</label>
+                  <input type="radio" name="lvl_1" id="l1_3" value="3" checked><label for="l1_3">3</label>
+                  <input type="radio" name="lvl_1" id="l1_4" value="4"><label for="l1_4">4</label>
+                  <input type="radio" name="lvl_1" id="l1_5" value="5"><label for="l1_5">5</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button type="button" class="btn-primary w-full text-xs py-2">
+              <i class="fa-solid fa-plus"></i> Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- menu 2: Geprek Keju -->
+        <article id="menu-keju" data-category="alacarte" data-price="18000" class="card-menu-red flex flex-col justify-between scroll-mt-24">
+          <div>
+            <div class="relative h-44 overflow-hidden bg-red-50">
+              <img src=" " alt="Geprek Keju" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4">
+              <div class="flex justify-between items-start gap-2 mb-1.5">
+                <h3 class="font-heading font-bold text-base text-dark">Geprek Keju</h3>
+                <span class="font-heading font-extrabold text-xs bg-primary/10 text-primary px-2.5 py-0.5 rounded-full whitespace-nowrap">Rp 18.000</span>
+              </div>
+              <p class="text-xs text-dark-muted mb-3">Ayam geprek pedas dengan limpahan parutan keju cheddar gurih.</p>
+              
+              <div class="bg-white p-2.5 rounded-xl border border-red-100">
+                <span class="block text-[11px] font-bold text-dark mb-1.5"><i class="fa-solid fa-pepper-hot text-primary"></i> Level Pedas:</span>
+                <div class="grid grid-cols-5 gap-1 spicy-selector">
+                  <input type="radio" name="lvl_2" id="l2_1" value="1"><label for="l2_1">1</label>
+                  <input type="radio" name="lvl_2" id="l2_2" value="2" checked><label for="l2_2">2</label>
+                  <input type="radio" name="lvl_2" id="l2_3" value="3"><label for="l2_3">3</label>
+                  <input type="radio" name="lvl_2" id="l2_4" value="4"><label for="l2_4">4</label>
+                  <input type="radio" name="lvl_2" id="l2_5" value="5"><label for="l2_5">5</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button type="button" class="btn-primary w-full text-xs py-2">
+              <i class="fa-solid fa-plus"></i> Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- menu 3: Geprek Mozzarella -->
+        <article id="menu-mozza" data-category="promo alacarte" data-price="22000" class="card-menu-red flex flex-col justify-between scroll-mt-24">
+          <div>
+            <div class="relative h-44 overflow-hidden bg-red-50">
+              <img src="  " alt="Geprek Mozzarella" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 bg-primary text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Best Seller</span>
+            </div>
+            <div class="p-4">
+              <div class="flex justify-between items-start gap-2 mb-1.5">
+                <h3 class="font-heading font-bold text-base text-dark">Geprek Mozzarella</h3>
+                <span class="font-heading font-extrabold text-xs bg-primary/10 text-primary px-2.5 py-0.5 rounded-full whitespace-nowrap">Rp 22.000</span>
+              </div>
+              <p class="text-xs text-dark-muted mb-3">Daging ayam krispi pedas dengan keju mozzarella leleh mulur di lidah.</p>
+              
+              <div class="bg-white p-2.5 rounded-xl border border-red-100">
+                <span class="block text-[11px] font-bold text-dark mb-1.5"><i class="fa-solid fa-pepper-hot text-primary"></i> Level Pedas:</span>
+                <div class="grid grid-cols-5 gap-1 spicy-selector">
+                  <input type="radio" name="lvl_3" id="l3_1" value="1"><label for="l3_1">1</label>
+                  <input type="radio" name="lvl_3" id="l3_2" value="2"><label for="l3_2">2</label>
+                  <input type="radio" name="lvl_3" id="l3_3" value="3"><label for="l3_3">3</label>
+                  <input type="radio" name="lvl_3" id="l3_4" value="4" checked><label for="l3_4">4</label>
+                  <input type="radio" name="lvl_3" id="l3_5" value="5"><label for="l3_5">5</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button type="button" class="btn-primary w-full text-xs py-2">
+              <i class="fa-solid fa-plus"></i> Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- menu 4: Paket Komplit Kenyang -->
+        <article id="menu-paket" data-category="promo paket" data-price="20000" class="card-menu-red flex flex-col justify-between scroll-mt-24">
+          <div>
+            <div class="relative h-44 overflow-hidden bg-red-50">
+              <img src="  " alt="Paket Nasi Komplit" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4">
+              <div class="flex justify-between items-start gap-2 mb-1.5">
+                <h3 class="font-heading font-bold text-base text-dark">Paket Komplit Kenyang</h3>
+                <span class="font-heading font-extrabold text-xs bg-primary/10 text-primary px-2.5 py-0.5 rounded-full whitespace-nowrap">Rp 20.000</span>
+              </div>
+              <p class="text-xs text-dark-muted mb-3">Nasi hangat + Geprek Original + Tahu Tempe + Es Teh Manis.</p>
+              
+              <div class="bg-white p-2.5 rounded-xl border border-red-100">
+                <span class="block text-[11px] font-bold text-dark mb-1.5"><i class="fa-solid fa-pepper-hot text-primary"></i> Level Pedas:</span>
+                <div class="grid grid-cols-5 gap-1 spicy-selector">
+                  <input type="radio" name="lvl_4" id="l4_1" value="1"><label for="l4_1">1</label>
+                  <input type="radio" name="lvl_4" id="l4_2" value="2"><label for="l4_2">2</label>
+                  <input type="radio" name="lvl_4" id="l4_3" value="3" checked><label for="l4_3">3</label>
+                  <input type="radio" name="lvl_4" id="l4_4" value="4"><label for="l4_4">4</label>
+                  <input type="radio" name="lvl_4" id="l4_5" value="5"><label for="l4_5">5</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button type="button" class="btn-primary w-full text-xs py-2">
+              <i class="fa-solid fa-plus"></i> Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- menu 5: Geprek Sambal Matah -->
+        <article id="menu-matah" data-category="promo paket" data-price="19000" class="card-menu-red flex flex-col justify-between scroll-mt-24">
+          <div>
+            <div class="relative h-44 overflow-hidden bg-red-50">
+              <img src="" alt="Geprek Sambal Matah" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4">
+              <div class="flex justify-between items-start gap-2 mb-1.5">
+                <h3 class="font-heading font-bold text-base text-dark">Geprek Sambal Matah</h3>
+                <span class="font-heading font-extrabold text-xs bg-primary/10 text-primary px-2.5 py-0.5 rounded-full whitespace-nowrap">Rp 19.000</span>
+              </div>
+              <p class="text-xs text-dark-muted mb-3">Ayam renyah berpadu irisan bawang, serai wangi, dan daun jeruk Bali.</p>
+              
+              <div class="bg-white p-2.5 rounded-xl border border-red-100">
+                <span class="block text-[11px] font-bold text-dark mb-1.5"><i class="fa-solid fa-pepper-hot text-primary"></i> Level Pedas:</span>
+                <div class="grid grid-cols-5 gap-1 spicy-selector">
+                  <input type="radio" name="lvl_5" id="l5_1" value="1"><label for="l5_1">1</label>
+                  <input type="radio" name="lvl_5" id="l5_2" value="2"><label for="l5_2">2</label>
+                  <input type="radio" name="lvl_5" id="l5_3" value="3" checked><label for="l5_3">3</label>
+                  <input type="radio" name="lvl_5" id="l5_4" value="4"><label for="l5_4">4</label>
+                  <input type="radio" name="lvl_5" id="l5_5" value="5"><label for="l5_5">5</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button type="button" class="btn-primary w-full text-xs py-2">
+              <i class="fa-solid fa-plus"></i> Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- menu 6: Kulit Crispy Geprek -->
+        <article id="menu-kulit" data-category="alacarte" data-price="12000" class="card-menu-red flex flex-col justify-between scroll-mt-24">
+          <div>
+            <div class="relative h-44 overflow-hidden bg-red-50">
+              <img src=" " alt="Kulit Crispy Geprek" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4">
+              <div class="flex justify-between items-start gap-2 mb-1.5">
+                <h3 class="font-heading font-bold text-base text-dark">Kulit Crispy Geprek</h3>
+                <span class="font-heading font-extrabold text-xs bg-primary/10 text-primary px-2.5 py-0.5 rounded-full whitespace-nowrap">Rp 12.000</span>
+              </div>
+              <p class="text-xs text-dark-muted mb-3">Kulit ayam super renyah gurih digeprek bersama sambal korek pedas.</p>
+              
+              <div class="bg-white p-2.5 rounded-xl border border-red-100">
+                <span class="block text-[11px] font-bold text-dark mb-1.5"><i class="fa-solid fa-pepper-hot text-primary"></i> Level Pedas:</span>
+                <div class="grid grid-cols-5 gap-1 spicy-selector">
+                  <input type="radio" name="lvl_6" id="l6_1" value="1"><label for="l6_1">1</label>
+                  <input type="radio" name="lvl_6" id="l6_2" value="2"><label for="l6_2">2</label>
+                  <input type="radio" name="lvl_6" id="l6_3" value="3" checked><label for="l6_3">3</label>
+                  <input type="radio" name="lvl_6" id="l6_4" value="4"><label for="l6_4">4</label>
+                  <input type="radio" name="lvl_6" id="l6_5" value="5"><label for="l6_5">5</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button type="button" class="btn-primary w-full text-xs py-2">
+              <i class="fa-solid fa-plus"></i> Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- lokasi kedai & keranjang pesanan (sebelahan) -->
+  <section id="lokasi" class="py-14 section-red">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <!-- header section -->
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="badge-promo">Lokasi & Pesanan</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white mt-2">Lokasi Kedai & Keranjang</h2>
+        <p class="text-xs sm:text-sm text-white/90 mt-1">Kunjungi kedai kami langsung atau selesaikan pesananmu via WhatsApp</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- kiri: maps & informasi lokasi di bawah maps -->
+        <div class="lg:col-span-7 flex">
+          <div class="card-box p-5 w-full flex flex-col justify-between gap-4 shadow-lg">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-200">
+              <h3 class="font-heading font-bold text-lg text-dark flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-primary"></i> Peta & Lokasi Kedai
+              </h3>
+              <span class="text-xs bg-secondary/30 text-dark font-bold px-2.5 py-1 rounded-full">Buka Setiap Hari</span>
+            </div>
+
+            <!-- google maps -->
+            <div class="h-60 sm:h-64 rounded-xl overflow-hidden border border-gray-200">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.1963283853177!2d107.58988777499595!3d-6.867083093131557!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6b97669d663%3A0x64426b38c234a5d!2sUniversitas%20Pendidikan%20Indonesia!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                class="map-frame" 
+                allowfullscreen="" 
+                loading="lazy" 
+                title="Peta GEPREKEUN!"
+              ></iframe>
+            </div>
+
+            <!-- informasi lokasi di bawah maps -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="sm:col-span-2 flex items-start gap-2.5 bg-cream p-3 rounded-xl border border-gray-200 text-dark">
+                <i class="fa-solid fa-map-pin text-primary text-sm mt-0.5"></i>
+                <p><strong>Alamat:</strong> Jl. Dr. Setiabudi No. 229, Sukasari (Dekat Gerbang UPI), Bandung 40154</p>
+              </div>
+              <div class="flex items-start gap-2.5 bg-cream p-3 rounded-xl border border-gray-200 text-dark">
+                <i class="fa-solid fa-clock text-secondary-dark text-sm mt-0.5"></i>
+                <p><strong>Jam Buka:</strong> 10.00 - 21.30 WIB</p>
+              </div>
+              <div class="flex items-start gap-2.5 bg-cream p-3 rounded-xl border border-gray-200 text-dark">
+                <i class="fa-brands fa-whatsapp text-green-600 text-sm mt-0.5"></i>
+                <p><strong>WhatsApp:</strong> <a href="https://wa.me/6281573758518" target="_blank" class="text-primary hover:underline font-semibold">081573758518</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- kanan: keranjang pesanan & checkout -->
+        <div id="keranjang" class="lg:col-span-5 flex scroll-mt-24">
+          <div class="card-box p-5 w-full flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-gray-200 mb-4">
+                <h3 class="font-heading font-bold text-lg text-dark flex items-center gap-2">
+                  <i class="fa-solid fa-basket-shopping text-primary"></i> Keranjang Pesanan
+                </h3>
+                <span id="cart-count" class="text-xs bg-primary/10 text-primary font-bold px-2.5 py-1 rounded-full">0 Item</span>
+              </div>
+
+              <!-- daftar item (dirender dinamis oleh script.js) -->
+              <div id="cart-items" class="space-y-3">
+                <p class="text-xs text-dark-muted text-center bg-cream p-5 rounded-xl border border-dashed border-gray-300">
+                  Keranjang masih kosong. Pilih menu di katalog untuk menambahkan pesanan.
+                </p>
+              </div>
+            </div>
+
+            <!-- promo, catatan, total & checkout -->
+            <div class="pt-4 mt-4 border-t border-gray-200 space-y-3">
+              <!-- pilihan promo -->
+              <div>
+                <label for="cart-promo" class="block text-[11px] font-bold text-dark mb-1">
+                  <i class="fa-solid fa-tags text-secondary-dark mr-1"></i> Pakai Promo
+                </label>
+                <select id="cart-promo" class="w-full text-xs p-2.5 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-primary">
+                  <option value="">-- Tidak Pakai Promo --</option>
+                  <option value="promo-paket">Paket Kenyang Mahasiswa (Potongan Rp 4.000/porsi)</option>
+                  <option value="promo-mozza">Paket Kenyang Mozza (Potongan Rp 4.000/porsi)</option>
+                  <option value="promo-matah">Geprek Sambal Matah (Potongan Rp 2.000/porsi)</option>
+                </select>
+                <p id="promo-hint" class="text-[11px] text-dark-muted mt-1 hidden"></p>
+              </div>
+
+              <!-- catatan pesanan -->
+              <div>
+                <label for="cart-note" class="block text-[11px] font-bold text-dark mb-1">
+                  <i class="fa-solid fa-note-sticky text-primary mr-1"></i> Catatan Pesanan (Opsional)
+                </label>
+                <input 
+                  id="cart-note" 
+                  type="text" 
+                  placeholder="Contoh: Sambal dipisah, tanpa timun..." 
+                  class="w-full text-xs p-2.5 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-primary"
+                >
+              </div>
+
+              <!-- rincian subtotal, diskon, dan total -->
+              <div class="pt-2 border-t border-dashed border-gray-200 space-y-1.5">
+                <div class="flex justify-between items-center text-xs text-dark-muted">
+                  <span>Subtotal Pesanan</span>
+                  <span id="cart-subtotal">Rp 0</span>
+                </div>
+                <div id="cart-discount-row" class="hidden justify-between items-center text-xs text-green-600 font-semibold">
+                  <span>Potongan Promo</span>
+                  <span id="cart-discount">-Rp 0</span>
+                </div>
+                <div class="flex justify-between items-center pt-1">
+                  <span class="text-xs font-bold text-dark">Total Pembayaran:</span>
+                  <span id="cart-total" class="font-heading font-extrabold text-xl text-primary">Rp 0</span>
+                </div>
+              </div>
+
+              <a 
+                id="wa-checkout" 
+                href="https://wa.me/6281573758518" 
+                target="_blank" 
+                class="btn-whatsapp w-full text-sm"
+              >
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Checkout Pesanan ke WhatsApp UMKM</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- testimoni & form ulasan (sebelahan) -->
+  <section id="testimoni" class="py-14 bg-cream">
+    <div class="max-w-6xl mx-auto px-4">
+      
+      <!-- header section -->
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="badge-promo">Ulasan</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-dark mt-2">Testimoni Pelanggan</h2>
+        <p class="text-xs sm:text-sm text-dark-muted mt-1">Bagikan pengalamanmu atau lihat ulasan dari pelanggan setia kami</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- kiri: form pengisian testimoni -->
+        <div class="lg:col-span-5 flex">
+          <form id="testimoni-form" class="card-box p-5 w-full flex flex-col justify-between gap-4 shadow-sm border border-gray-200">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-gray-200 mb-4">
+                <h3 class="font-heading font-bold text-lg text-dark flex items-center gap-2">
+                  <i class="fa-solid fa-pen-to-square text-primary"></i> Tulis Testimoni
+                </h3>
+                <span class="text-xs bg-secondary/30 text-dark font-bold px-2.5 py-1 rounded-full">Beri Nilai</span>
+              </div>
+
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label for="testi-nama" class="block font-semibold text-dark mb-1">Nama Lengkap</label>
+                  <input id="testi-nama" type="text" required placeholder="Contoh: Budi Santoso" class="w-full p-2.5 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-primary">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="testi-status" class="block font-semibold text-dark mb-1">Status / Profesi</label>
+                    <input id="testi-status" type="text" required placeholder="Contoh: Mahasiswa" class="w-full p-2.5 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-primary">
+                  </div>
+                  <div>
+                    <label for="testi-rating" class="block font-semibold text-dark mb-1">Rating</label>
+                    <select id="testi-rating" class="w-full p-2.5 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-primary">
+                      <option value="5">5 Bintang (Sangat Puas)</option>
+                      <option value="4">4 Bintang (Puas)</option>
+                      <option value="3">3 Bintang (Cukup)</option>
+                      <option value="2">2 Bintang (Kurang)</option>
+                      <option value="1">1 Bintang (Buruk)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="testi-pesan" class="block font-semibold text-dark mb-1">Ulasan Kamu</label>
+                  <textarea id="testi-pesan" rows="3" required placeholder="Tulis pengalaman makan di GEPREKEUN!..." class="w-full p-2.5 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-primary"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary w-full text-xs py-2.5">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Testimoni
+            </button>
+          </form>
+        </div>
+
+        <!-- kanan: daftar ulasan pelanggan -->
+        <div class="lg:col-span-7 flex">
+          <div class="card-box p-5 w-full flex flex-col justify-between shadow-sm border border-gray-200">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-gray-200 mb-4">
+                <h3 class="font-heading font-bold text-lg text-dark flex items-center gap-2">
+                  <i class="fa-solid fa-comments text-primary"></i> Ulasan Pelanggan
+                </h3>
+                <span id="testimoni-count" class="text-xs bg-primary/10 text-primary font-bold px-2.5 py-1 rounded-full">3 Ulasan</span>
+              </div>
+
+              <div id="testimoni-list" class="space-y-3">
+                <div class="bg-cream p-3.5 rounded-xl border border-gray-200">
+                  <div class="text-secondary text-xs mb-1.5">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                  <p class="text-xs text-dark-muted italic mb-2">"Geprek Mozzarella level 4 juara banget! Pedasnya nampol, kejunya mulur, harganya pas buat mahasiswa."</p>
+                  <p class="font-heading font-bold text-xs text-dark">— Siti Rahma (Mahasiswi)</p>
+                </div>
+
+                <div class="bg-cream p-3.5 rounded-xl border border-gray-200">
+                  <div class="text-secondary text-xs mb-1.5">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                  <p class="text-xs text-dark-muted italic mb-2">"Pesan via WhatsApp cepat dan praktis. Cocok untuk makan siang kantor yang gak mau ribet antre."</p>
+                  <p class="font-heading font-bold text-xs text-dark">— Dimas Prasetyo (Karyawan)</p>
+                </div>
+
+                <div class="bg-cream p-3.5 rounded-xl border border-gray-200">
+                  <div class="text-secondary text-xs mb-1.5">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                  <p class="text-xs text-dark-muted italic mb-2">"Sambal matahnya harum serai segar, kulit crispy-nya garing tidak berminyak. Recommended!"</p>
+                  <p class="font-heading font-bold text-xs text-dark">— Annisa Putri (Pecinta Pedas)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="bg-dark text-white pt-10 pb-6 border-t-4 border-primary">
+    <div class="max-w-6xl mx-auto px-4">
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8 border-b border-gray-700 text-xs">
+        <div>
+          <h4 class="font-heading font-extrabold text-base text-white mb-2">GEPREKEUN!</h4>
+          <p class="text-gray-300 leading-relaxed">Profil usaha & katalog menu interaktif dengan pemesanan langsung WhatsApp.</p>
+        </div>
+        <div>
+          <h5 class="font-bold text-secondary uppercase mb-2">Navigasi</h5>
+          <ul class="space-y-1 text-gray-300">
+            <li><a href="#beranda" class="hover:text-white">Beranda</a></li>
+            <li><a href="#promo" class="hover:text-white">Highlight Promo</a></li>
+            <li><a href="#menu" class="hover:text-white">Katalog Menu & Level Pedas</a></li>
+            <li><a href="#lokasi" class="hover:text-white">Lokasi & Jam Operasional</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold text-secondary uppercase mb-2">Layanan & Kontak</h5>
+          <p class="text-gray-300">Buka Setiap Hari: 10.00 - 21.30 WIB<br>WhatsApp: +62 815-7375-8518</p>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-gray-400">
+        <p class="font-semibold text-gray-200">Tugas Besar Project UAS — Pemrograman Internet</p>
+        <p class="mt-1">Dibuat oleh: <span class="text-white font-medium">Novi Nur Azizah</span> (NIM: 2507647) • Kelas: 3-A • Pendidikan Ilmu Komputer</p>
+        <p class="mt-1 text-[11px] text-gray-500">&copy; 2026 GEPREKEUN!.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- pop up notifikasi (kanan bawah) -->
+  <div id="testimoni-popup" class="fixed bottom-5 right-5 z-50 hidden items-start gap-3 bg-white rounded-2xl max-w-xs w-[calc(100%-2.5rem)] p-4 shadow-2xl border-l-4 border-primary border border-gray-200">
+    <div class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center text-base shrink-0">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <div class="flex-1 text-left">
+      <h4 id="popup-title" class="font-heading font-extrabold text-sm text-dark">Testimoni Terkirim!</h4>
+      <p id="popup-message" class="text-xs text-dark-muted mt-0.5">Terima kasih sudah berbagi ulasan di GEPREKEUN!.</p>
+    </div>
+    <button id="popup-close" type="button" class="text-gray-400 hover:text-dark text-sm p-1" aria-label="Tutup">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+</body>
+</html>

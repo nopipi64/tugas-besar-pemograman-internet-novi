@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+
+:root {
+  --primary: #E63946;
+  --primary-dark: #C92A36;
+  --secondary: #FFB703;
+  --secondary-dark: #E0A000;
+  --bg-cream: #FAFAFA;
+  --text-dark: #2B2B2B;
+  --text-muted: #666666;
+}
+
+/* base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* tombol  */
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.65rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(230, 57, 70, 0.25);
+}
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(230, 57, 70, 0.35);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--text-dark);
+  border: 2px solid #e5e7eb;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.65rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  border-color: var(--secondary);
+  background-color: #fffdf5;
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background-color: var(--secondary);
+  color: var(--text-dark);
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.65rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.btn-accent:hover {
+  background-color: #ffd166;
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 1rem;
+  padding: 0.85rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+.btn-whatsapp:hover {
+  background-color: #20ba59;
+  transform: translateY(-2px);
+}
+
+/* card */
+.card-box {
+  background-color: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.07);
+}
+
+/* card katalog menu soft menyatu dengan background */
+.card-menu-red {
+  background: linear-gradient(180deg, #ffffff 0%, #fff3f4 100%);
+  color: var(--text-dark);
+  border: 1.5px solid #f7d5d8;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 6px 16px -6px rgba(230, 57, 70, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card-menu-red:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 57, 70, 0.45);
+  box-shadow: 0 14px 24px -8px rgba(230, 57, 70, 0.2);
+}
+
+/* highlight card saat diklik dari promo */
+.menu-highlight {
+  box-shadow: 0 0 0 4px var(--secondary), 0 14px 24px -6px rgba(230, 57, 70, 0.4);
+  transform: translateY(-4px);
+}
+
+/* section aksen merah hidup */
+.section-red {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* aksen grafis 2d hero */
+.hero-dots {
+  background-image: radial-gradient(var(--primary) 2px, transparent 2px);
+  background-size: 14px 14px;
+}
+
+.hero-frame-2d {
+  border: 3px solid var(--text-dark);
+  box-shadow: 10px 10px 0 var(--primary);
+}
+
+/* badge */
+.badge-promo {
+  background-color: var(--secondary);
+  color: var(--text-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+/* pilih level */
+.spicy-selector input[type="radio"] {
+  display: none;
+}
+.spicy-selector label {
+  cursor: pointer;
+  padding: 0.4rem 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 0.6rem;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  transition: all 0.15s ease;
+}
+.spicy-selector input[type="radio"]:checked + label {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 2px 6px rgba(230, 57, 70, 0.3);
+}
+
+/* map */
+.map-frame {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.25rem;
+}
