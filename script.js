@@ -36,15 +36,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // aturan potongan promo per porsi menu terkait
   const PROMOS = {
     'promo-paket': {
-      label: 'Paket Kenyang Mahasiswa',
-      menuId: 'menu-paket',
-      menuName: 'Paket Komplit Kenyang',
+      label: 'Paket Kenyang Original',
+      menuId: 'paket-ori',
+      menuName: 'Paket Kenyang Original',
       discountPerItem: 4000
     },
     'promo-mozza': {
       label: 'Paket Kenyang Mozza',
-      menuId: 'menu-mozza',
-      menuName: 'Geprek Mozzarella',
+      menuId: 'paket-mozza',
+      menuName: 'Paket Kenyang Mozzarella',
       discountPerItem: 4000
     },
     'promo-matah': {

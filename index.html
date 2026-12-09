@@ -79,7 +79,6 @@
         </div>
       </div>
 
-      <!-- foto ayam paha/drumstik + aksen grafis 2d -->
       <div class="relative p-3">
         <!-- aksen pola titik 2d -->
         <div class="hero-dots w-24 h-24 absolute -top-2 -left-2 rounded-xl opacity-60 pointer-events-none"></div>
@@ -133,7 +132,7 @@
               <span class="font-heading font-extrabold text-base text-primary">Rp 16.000</span>
               <span class="text-[11px] text-gray-400 line-through ml-1">Rp 20.000</span>
             </div>
-            <a href="#menu-paket" data-promo="promo-paket" class="btn-primary text-xs px-3 py-1.5 promo-link">Pesan</a>
+            <a href="#paket-ori" data-promo="promo-paket" class="btn-primary text-xs px-3 py-1.5 promo-link">Pesan</a>
           </div>
         </div>
 
@@ -293,7 +292,7 @@
         </article>
 
         <!-- menu 4: Paket Kenyang Original  -->
-        <article id="menu-paket-ori" data-category="promo paket" data-price="20000" class="card-menu-red flex flex-col justify-between scroll-mt-24">
+        <article id="paket-ori" data-category="promo paket" data-price="20000" class="card-menu-red flex flex-col justify-between scroll-mt-24">
           <div>
             <div class="relative h-44 overflow-hidden bg-red-50">
               <img src="ori-paket.jpeg" alt="Paket Kenyang Original" class="w-full h-full object-cover">
@@ -340,7 +339,7 @@
               <div class="bg-white p-2.5 rounded-xl border border-red-100">
                 <span class="block text-[11px] font-bold text-dark mb-1.5"><i class="fa-solid fa-pepper-hot text-primary"></i> Level Pedas:</span>
                 <div class="grid grid-cols-5 gap-1 spicy-selector">
-                  <input type="radio" name="lvl_5" id="l5_1" value="1"><label for="l5_1">1</label>
+                  <input type="radio" name="lvl_5" id="l5_1" value="1" checked><label for="l5_1">1</label>
                   <input type="radio" name="lvl_5" id="l5_2" value="2"><label for="l5_2">2</label>
                   <input type="radio" name="lvl_5" id="l5_3" value="3"><label for="l5_3">3</label>
                   <input type="radio" name="lvl_5" id="l5_4" value="4"><label for="l5_4">4</label>
@@ -558,8 +557,8 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="testi-status" class="block font-semibold text-dark mb-1">Status / Profesi</label>
-                    <input id="testi-status" type="text" required placeholder="Contoh: Mahasiswa" class="w-full p-2.5 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-primary">
+                    <label for="testi-status" class="block font-semibold text-dark mb-1">Status / Profesi <span class="text-dark-muted font-normal">(opsional)</span></label>
+                    <input id="testi-status" type="text" placeholder="Contoh: Mahasiswa" class="w-full p-2.5 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-primary">
                   </div>
                   <div>
                     <label for="testi-rating" class="block font-semibold text-dark mb-1">Rating</label>
